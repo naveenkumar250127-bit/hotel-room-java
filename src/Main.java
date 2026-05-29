@@ -1,7 +1,7 @@
 public class Main {
     public static void main(String[] args) {
 
-        HotelController controller = new HotelController(20);
+        HotelController controller = new HotelController();
         HotelView view = new HotelView();
 
         controller.addRoom(101, "Deluxe");
@@ -18,60 +18,37 @@ public class Main {
             switch (choice) {
 
                 case 1:
-
-                    view.displayRooms(
-                            controller.getRooms(),
-                            controller.getCount());
+                    controller.displayRooms();         // ← updated
                     break;
 
                 case 2:
-
                     int searchRoom = view.getRoomNo();
-
-                    Room room = controller.searchRoom(searchRoom);
-
-                    if (room != null)
-                        view.showMessage("Room Found");
-                    else
-                        view.showMessage("Room Not Found");
-
+                    boolean found = controller.searchRoom(searchRoom);   // ← updated
+                    view.showMessage(found ? "Room Found" : "Room Not Found");
                     break;
 
                 case 3:
-
                     int bookRoom = view.getRoomNo();
                     String customer = view.getCustomerName();
-
-                    view.showMessage(
-                            controller.bookRoom(bookRoom, customer));
-
+                    view.showMessage(controller.bookRoom(bookRoom, customer));
                     break;
 
                 case 4:
-
                     int checkoutRoom = view.getRoomNo();
-
-                    view.showMessage(
-                            controller.checkOut(checkoutRoom));
-
+                    view.showMessage(controller.checkOut(checkoutRoom));
                     break;
 
                 case 5:
-
                     int deleteRoom = view.getRoomNo();
-
-                    view.showMessage(
-                            controller.deleteRoom(deleteRoom));
-
+                    view.showMessage(controller.deleteRoom(deleteRoom));
                     break;
 
                 case 6:
-
+                    DBConnection.closeConnection();    // ← updated
                     System.out.println("Thank You!");
                     System.exit(0);
 
                 default:
-
                     System.out.println("Invalid Choice");
             }
         }
